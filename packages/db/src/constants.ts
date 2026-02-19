@@ -1,7 +1,7 @@
 export const BENCHMARK_NAMES = [
 	"SWE-Bench Pro",
 	"SWE-Bench Verified",
-	"SWE-bench Multilingual",
+	"SWE-Bench Multilingual",
 	"Terminal-Bench 2.0",
 	"BrowseComp",
 	"MMMLU Pro",

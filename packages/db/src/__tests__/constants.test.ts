@@ -14,8 +14,8 @@ describe("BENCHMARK_NAMES", () => {
 		expect(BENCHMARK_NAMES).toContain("SWE-Bench Verified");
 	});
 
-	it("contains SWE-bench Multilingual", () => {
-		expect(BENCHMARK_NAMES).toContain("SWE-bench Multilingual");
+	it("contains SWE-Bench Multilingual", () => {
+		expect(BENCHMARK_NAMES).toContain("SWE-Bench Multilingual");
 	});
 
 	it("contains Terminal-Bench 2.0", () => {
@@ -38,9 +38,7 @@ describe("BENCHMARK_NAMES", () => {
 		expect(BENCHMARK_NAMES).toContain("OSWorld-Verified");
 	});
 
-	it("is a readonly tuple (const assertion)", () => {
-		// TypeScript const assertion makes it a readonly tuple
-		// We verify it's an Array-like structure
+	it("is an Array-like structure", () => {
 		expect(Array.isArray(BENCHMARK_NAMES)).toBe(true);
 	});
 

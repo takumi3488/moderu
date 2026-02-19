@@ -81,18 +81,17 @@ export async function searchBenchmark(
 			unit = fallbackResult.unit;
 			sourceUrl = fallbackResult.sourceUrl;
 		}
+		await upsertBenchmark({
+			model_id: modelId,
+			benchmark_name: benchmarkName,
+			score,
+			score_unit: unit,
+			source_url: sourceUrl,
+		});
 	} catch (err) {
 		console.error(
 			`Error searching benchmark ${benchmarkName} for ${modelId}:`,
 			err,
 		);
 	}
-
-	await upsertBenchmark({
-		model_id: modelId,
-		benchmark_name: benchmarkName,
-		score,
-		score_unit: unit,
-		source_url: sourceUrl,
-	});
 }

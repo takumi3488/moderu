@@ -50,8 +50,9 @@ export async function migrate(): Promise<void> {
 if (import.meta.main) {
 	migrate()
 		.then(() => closeClient())
-		.catch((err) => {
+		.catch(async (err) => {
 			console.error("Migration failed:", err);
+			await closeClient();
 			process.exit(1);
 		});
 }

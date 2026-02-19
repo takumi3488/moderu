@@ -49,8 +49,9 @@ export async function runResearch(): Promise<void> {
 if (import.meta.main) {
 	runResearch()
 		.then(() => closeClient())
-		.catch((err) => {
+		.catch(async (err) => {
 			console.error("Research failed:", err);
+			await closeClient();
 			process.exit(1);
 		});
 }

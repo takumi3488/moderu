@@ -34,10 +34,15 @@ export async function shouldRunResearch(
 	const lastResearchedStr = await _getMetadata("last_researched_at");
 
 	if (fetchNewCount === 0 && lastResearchedStr) {
-		const elapsed = now - new Date(lastResearchedStr).getTime();
-		if (elapsed < THREE_DAYS_MS) {
-			console.log("Skip: no new models and last research within 3 days");
-			return false;
+		const lastResearched = new Date(lastResearchedStr);
+		if (isNaN(lastResearched.getTime())) {
+			console.warn(`Invalid last_researched_at value: ${lastResearchedStr}`);
+		} else {
+			const elapsed = now - lastResearched.getTime();
+			if (elapsed < THREE_DAYS_MS) {
+				console.log("Skip: no new models and last research within 3 days");
+				return false;
+			}
 		}
 	}
 

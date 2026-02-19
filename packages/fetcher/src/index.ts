@@ -122,8 +122,9 @@ export async function fetchModels(deps?: FetchDeps): Promise<number> {
 if (import.meta.main) {
 	fetchModels()
 		.then(() => closeClient())
-		.catch((err) => {
+		.catch(async (err) => {
 			console.error("Fetch failed:", err);
+			await closeClient();
 			process.exit(1);
 		});
 }

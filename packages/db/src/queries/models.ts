@@ -61,10 +61,10 @@ export async function getModelsNeedingResearch(): Promise<Model[]> {
 		UNION
 		SELECT DISTINCT m.* FROM models m
 		INNER JOIN (
-			SELECT model_id FROM models
+			SELECT id FROM models
 			EXCEPT
 			SELECT DISTINCT model_id FROM benchmarks
-		) missing ON m.id = missing.model_id
+		) missing ON m.id = missing.id
 		ORDER BY created DESC
 	`;
 }

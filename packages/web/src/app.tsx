@@ -175,6 +175,8 @@ const styles = `
   }
 `;
 
+const app = new Hono();
+
 app.get("/", async (c) => {
 	const models = await getModels();
 	const modelBenchmarks: Array<{ model: Model; benchmarks: BenchmarkMap }> = [];
