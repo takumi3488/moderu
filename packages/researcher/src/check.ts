@@ -30,12 +30,13 @@ export async function shouldRunResearch(
 
 	const fetchNewCount = parseInt(
 		(await _getMetadata("fetch_new_count")) ?? "0",
+		10,
 	);
 	const lastResearchedStr = await _getMetadata("last_researched_at");
 
 	if (fetchNewCount === 0 && lastResearchedStr) {
 		const lastResearched = new Date(lastResearchedStr);
-		if (isNaN(lastResearched.getTime())) {
+		if (Number.isNaN(lastResearched.getTime())) {
 			console.warn(`Invalid last_researched_at value: ${lastResearchedStr}`);
 		} else {
 			const elapsed = now - lastResearched.getTime();
