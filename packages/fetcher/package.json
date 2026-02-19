@@ -1,0 +1,15 @@
+{
+	"name": "@moderu/fetcher",
+	"version": "1.0.0",
+	"module": "src/index.ts",
+	"scripts": {
+		"start": "bun run src/index.ts",
+		"test": "bun test"
+	},
+	"dependencies": {
+		"@moderu/db": "workspace:*"
+	},
+	"devDependencies": {
+		"bun-types": "latest"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"extends": "../../tsconfig.json",
+	"compilerOptions": {
+		"jsx": "react-jsx",
+		"jsxImportSource": "hono/jsx",
+		"moduleResolution": "bundler",
+		"paths": {
+			"@moderu/db": ["../db/src/index.ts"]
+		}
+	},
+	"include": ["src"]
+}

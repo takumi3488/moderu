@@ -1,0 +1,16 @@
+{
+	"name": "@moderu/web",
+	"version": "1.0.0",
+	"module": "src/index.ts",
+	"scripts": {
+		"build": "bun run src/build.ts",
+		"test": "bun test"
+	},
+	"dependencies": {
+		"@moderu/db": "workspace:*",
+		"hono": "latest"
+	},
+	"devDependencies": {
+		"bun-types": "latest"
+	}
+}
