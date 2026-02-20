@@ -1,0 +1,10 @@
+{
+	"extends": "../../tsconfig.json",
+	"compilerOptions": {
+		"moduleResolution": "bundler",
+		"paths": {
+			"@moderu/db": ["../db/src/index.ts"]
+		}
+	},
+	"include": ["src"]
+}

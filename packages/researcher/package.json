@@ -1,0 +1,18 @@
+{
+	"name": "@moderu/researcher",
+	"version": "1.0.0",
+	"module": "src/index.ts",
+	"scripts": {
+		"start": "bun run src/index.ts",
+		"test": "bun test"
+	},
+	"dependencies": {
+		"@moderu/db": "workspace:*",
+		"@langchain/openai": "latest",
+		"@langchain/core": "latest",
+		"zod": "latest"
+	},
+	"devDependencies": {
+		"bun-types": "latest"
+	}
+}

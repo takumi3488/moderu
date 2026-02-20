@@ -1,0 +1,54 @@
+name: Update Models
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 毎日 UTC 00:00
+  workflow_dispatch: # 手動実行も可能
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      OPENROUTER_MANAGEMENT_KEY: ${{ secrets.OPENROUTER_MANAGEMENT_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      SEARCH_MODEL: ${{ vars.SEARCH_MODEL }}
+      SUMMARY_MODEL: ${{ vars.SUMMARY_MODEL }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Run DB migration
+        run: bun run migrate
+
+      - name: Fetch new models
+        run: bun run fetch
+
+      - name: Check if research needed
+        id: check_research
+        run: bun run check-research
+
+      - name: Research benchmarks
+        if: steps.check_research.outputs.should_research == 'true'
+        run: bun run research
+
+      - name: Build HTML
+        run: bun run build
+
+      - name: Commit and push docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git diff --staged --quiet || git commit -m "chore: update model directory $(date -u +%Y-%m-%d)"
+          git push
