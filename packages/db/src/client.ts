@@ -25,6 +25,9 @@ export async function closeClient(): Promise<void> {
 /**
  * テスト専用: sqlクライアントを直接注入してシングルトンを上書きする
  */
-export function __setClientForTesting(sql: postgres.Sql): void {
+export async function __setClientForTesting(sql: postgres.Sql): Promise<void> {
+	if (_sql) {
+		await _sql.end();
+	}
 	_sql = sql;
 }

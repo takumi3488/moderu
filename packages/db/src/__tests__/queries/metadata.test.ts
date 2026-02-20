@@ -16,9 +16,9 @@ function enqueue(...results: unknown[][]): void {
 }
 
 describe("getMetadata", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("returns the value when key exists", async () => {
@@ -42,9 +42,9 @@ describe("getMetadata", () => {
 });
 
 describe("setMetadata", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("resolves without error on upsert", async () => {

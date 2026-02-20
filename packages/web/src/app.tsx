@@ -1,4 +1,4 @@
-import type { Benchmark, Model } from "@moderu/db";
+import type { Benchmark, BenchmarkName, Model } from "@moderu/db";
 import { BENCHMARK_NAMES, getBenchmarksByModelId, getModels } from "@moderu/db";
 import { Hono } from "hono";
 import { formatContext, formatDate, formatPrice } from "./formatters";
@@ -314,16 +314,16 @@ app.get("/table", async (c) => {
     });
   `;
 
-	const shortNames = [
-		"SWE-V",
-		"SWE-Pro",
-		"SWE-ML",
-		"TB-2.0",
-		"Browse",
-		"MMMLU",
-		"Cyber",
-		"OSW",
-	];
+	const shortNames: Record<BenchmarkName, string> = {
+		"SWE-Bench Pro": "SWE-Pro",
+		"SWE-Bench Verified": "SWE-V",
+		"SWE-Bench Multilingual": "SWE-ML",
+		"Terminal-Bench 2.0": "TB-2.0",
+		BrowseComp: "Browse",
+		"MMMLU Pro": "MMMLU",
+		CyberGym: "Cyber",
+		"OSWorld-Verified": "OSW",
+	};
 
 	return c.html(
 		<html lang="ja">
@@ -353,9 +353,9 @@ app.get("/table", async (c) => {
 									<th data-col="1">入力料金</th>
 									<th data-col="2">出力料金</th>
 									<th data-col="3">CTX</th>
-									{shortNames.map((name, i) => (
+									{BENCHMARK_NAMES.map((name, i) => (
 										<th key={name} data-col={i + 4}>
-											{name}
+											{shortNames[name]}
 										</th>
 									))}
 								</tr>

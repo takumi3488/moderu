@@ -33,9 +33,9 @@ const sampleBenchmark = {
 };
 
 describe("upsertBenchmark", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("calls sql to upsert a benchmark with score", async () => {
@@ -66,9 +66,9 @@ describe("upsertBenchmark", () => {
 });
 
 describe("getBenchmarksByModelId", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("returns benchmarks for a given model", async () => {
@@ -87,9 +87,9 @@ describe("getBenchmarksByModelId", () => {
 });
 
 describe("getMissingBenchmarkCount", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("calculates correct missing count", async () => {
@@ -121,9 +121,9 @@ describe("getMissingBenchmarkCount", () => {
 });
 
 describe("getModelsWithMissingBenchmarks", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("returns model IDs that have incomplete benchmarks", async () => {
@@ -144,9 +144,9 @@ describe("getModelsWithMissingBenchmarks", () => {
 });
 
 describe("getMissingBenchmarksForModel", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("returns all benchmark names when model has none", async () => {

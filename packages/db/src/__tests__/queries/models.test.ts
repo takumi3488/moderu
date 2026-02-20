@@ -42,9 +42,9 @@ const sampleModel = {
 };
 
 describe("upsertModel", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("returns true when a new model is inserted", async () => {
@@ -83,9 +83,9 @@ describe("upsertModel", () => {
 });
 
 describe("getModels", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("returns all models from query result", async () => {
@@ -106,9 +106,9 @@ describe("getModels", () => {
 });
 
 describe("getModelById", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("returns the model when found", async () => {
@@ -126,9 +126,9 @@ describe("getModelById", () => {
 });
 
 describe("getModelsWithNullSummary", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("returns models that have null summary_ja", async () => {
@@ -147,9 +147,9 @@ describe("getModelsWithNullSummary", () => {
 });
 
 describe("updateSummaryJa", () => {
-	beforeEach(() => {
+	beforeEach(async () => {
 		sqlQueue.length = 0;
-		__setClientForTesting(mockSql);
+		await __setClientForTesting(mockSql);
 	});
 
 	it("calls sql to update the summary", async () => {

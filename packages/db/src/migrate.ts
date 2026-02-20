@@ -34,7 +34,7 @@ export async function migrate(): Promise<void> {
 	await sql`
 		CREATE TABLE IF NOT EXISTS benchmarks (
 			id SERIAL PRIMARY KEY,
-			model_id TEXT NOT NULL REFERENCES models(id),
+			model_id TEXT NOT NULL REFERENCES models(id) ON DELETE CASCADE,
 			benchmark_name TEXT NOT NULL,
 			score NUMERIC,
 			score_unit TEXT,
@@ -48,11 +48,12 @@ export async function migrate(): Promise<void> {
 }
 
 if (import.meta.main) {
-	migrate()
-		.then(() => closeClient())
-		.catch(async (err) => {
-			console.error("Migration failed:", err);
-			await closeClient();
-			process.exit(1);
-		});
+	try {
+		await migrate();
+		await closeClient();
+	} catch (err) {
+		console.error("Migration failed:", err);
+		await closeClient();
+		process.exit(1);
+	}
 }
