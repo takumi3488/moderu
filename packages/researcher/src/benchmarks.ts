@@ -54,9 +54,12 @@ export async function searchBenchmark(
 
 		const toolCall = result.tool_calls?.[0];
 		if (toolCall?.args) {
-			score = toolCall.args.score ?? null;
-			unit = toolCall.args.unit ?? null;
-			sourceUrl = toolCall.args.sourceUrl ?? null;
+			const rawScore = toolCall.args.score;
+			score = typeof rawScore === "number" ? rawScore : null;
+			const rawUnit = toolCall.args.unit;
+			unit = typeof rawUnit === "string" && rawUnit !== "" ? rawUnit : null;
+			const rawUrl = toolCall.args.sourceUrl;
+			sourceUrl = typeof rawUrl === "string" && rawUrl !== "" ? rawUrl : null;
 		} else {
 			// Fallback: use summary model for extraction
 			const BenchmarkResultSchema = z.object({
@@ -77,9 +80,17 @@ export async function searchBenchmark(
 					`If no reliable data is found, return null for all fields.`,
 			);
 
-			score = fallbackResult.score;
-			unit = fallbackResult.unit;
-			sourceUrl = fallbackResult.sourceUrl;
+			score =
+				typeof fallbackResult.score === "number" ? fallbackResult.score : null;
+			unit =
+				typeof fallbackResult.unit === "string" && fallbackResult.unit !== ""
+					? fallbackResult.unit
+					: null;
+			sourceUrl =
+				typeof fallbackResult.sourceUrl === "string" &&
+				fallbackResult.sourceUrl !== ""
+					? fallbackResult.sourceUrl
+					: null;
 		}
 		await upsertBenchmark({
 			model_id: modelId,

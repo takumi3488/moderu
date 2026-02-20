@@ -18,7 +18,7 @@ GitHub Pages: https://[your-username].github.io/moderu/
 ### 前提条件
 
 - [Bun](https://bun.sh/) v1.0 以上
-- PostgreSQL 14 以上
+- リモートPostgreSQL接続先（ローカルインストール不要）
 
 ### インストール
 
@@ -59,7 +59,18 @@ bun run all
 
 ```bash
 open docs/index.html
+open docs/table.html
 ```
+
+> **注意:** `bun run check-research` は GitHub Actions 用のスキップ判定コマンドです。ローカルでは `bun run research` を直接実行してください。
+>
+> **コスト注意:** `bun run research` は LLM API を呼び出すため費用が発生します。動作確認目的であれば `bun run fetch` と `bun run build` だけでも基本的な流れを確認できます。
+
+### ローカル動作確認の手順
+
+1. `bun run fetch` 実行後、DBの `models` テーブルにレコードが増えることを確認
+2. `bun run build` 実行後、`docs/index.html` が生成・更新されることを確認
+3. `open docs/index.html` でカード表示が正しく出ることを確認
 
 ## 環境変数
 

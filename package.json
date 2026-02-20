@@ -8,7 +8,7 @@
 		"fetch": "bun run packages/fetcher/src/index.ts",
 		"check-research": "bun run packages/researcher/src/check.ts",
 		"research": "bun run packages/researcher/src/index.ts",
-		"build": "bun run packages/web/src/build.ts",
+		"build": "bun --jsx-import-source=hono/jsx run packages/web/src/build.ts",
 		"migrate": "bun run packages/db/src/migrate.ts",
 		"all": "bun run fetch && bun run research && bun run build",
 		"test": "bun test --filter './packages/**'",

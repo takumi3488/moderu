@@ -1,9 +1,12 @@
 import fs from "node:fs/promises";
+import path from "node:path";
 import { closeClient } from "@moderu/db";
 import { toSSG } from "hono/ssg";
 import app from "./app";
 
-export async function buildSite(outputDir = "../../docs"): Promise<void> {
+const DEFAULT_OUTPUT_DIR = path.resolve(import.meta.dir, "../../../docs");
+
+export async function buildSite(outputDir = DEFAULT_OUTPUT_DIR): Promise<void> {
 	console.log("Building static HTML...");
 	await toSSG(app, fs, { dir: outputDir });
 	console.log(

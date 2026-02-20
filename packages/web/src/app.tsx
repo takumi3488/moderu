@@ -40,7 +40,7 @@ function BenchmarkBadge({
 
 	const score = Number(benchmark.score);
 	const unit = benchmark.score_unit ?? "%";
-	return (
+	const badge = (
 		<span
 			style={{
 				display: "inline-block",
@@ -55,6 +55,18 @@ function BenchmarkBadge({
 			{shortName}: {score.toFixed(1)}
 			{unit}
 		</span>
+	);
+	return benchmark.source_url ? (
+		<a
+			href={benchmark.source_url}
+			target="_blank"
+			rel="noopener noreferrer"
+			style={{ textDecoration: "none" }}
+		>
+			{badge}
+		</a>
+	) : (
+		badge
 	);
 }
 
@@ -384,9 +396,22 @@ app.get("/table", async (c) => {
 													data-val={score ?? ""}
 													class={score !== null ? "score" : "no-score"}
 												>
-													{score !== null
-														? `${score.toFixed(1)}${b?.score_unit ?? "%"}`
-														: "–"}
+													{score !== null ? (
+														b?.source_url ? (
+															<a
+																href={b.source_url}
+																target="_blank"
+																rel="noopener noreferrer"
+															>
+																{score.toFixed(1)}
+																{b?.score_unit ?? "%"}
+															</a>
+														) : (
+															`${score.toFixed(1)}${b?.score_unit ?? "%"}`
+														)
+													) : (
+														"–"
+													)}
 												</td>
 											);
 										})}

@@ -1,0 +1,96 @@
+<html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>moderu - テーブル表示</title><style>
+    
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, sans-serif;
+    background: #0f172a;
+    color: #f1f5f9;
+  }
+  a { color: #a78bfa; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+  .header { text-align: center; margin-bottom: 32px; }
+  .header h1 { font-size: 32px; font-weight: 700; color: #f1f5f9; margin: 0 0 8px 0; }
+  .header p { color: #64748b; margin: 0; }
+  .nav { display: flex; gap: 16px; justify-content: center; margin-bottom: 32px; }
+  .nav a {
+    padding: 8px 20px;
+    border-radius: 8px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 14px;
+  }
+  .nav a.active {
+    background: #312e81;
+    border-color: #4338ca;
+    color: #a5b4fc;
+  }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #1e293b;
+      white-space: nowrap;
+    }
+    th {
+      background: #1e293b;
+      color: #94a3b8;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      position: sticky;
+      top: 0;
+    }
+    th:hover { color: #f1f5f9; }
+    th::after { content: &#39; ↕&#39;; color: #475569; }
+    th.asc::after { content: &#39; ↑&#39;; color: #a78bfa; }
+    th.desc::after { content: &#39; ↓&#39;; color: #a78bfa; }
+    tr:hover td { background: #1e293b; }
+    td { color: #94a3b8; }
+    td.model-name { color: #f1f5f9; font-weight: 500; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+    .score { color: #a5b4fc; }
+    .no-score { color: #475569; }
+    .table-wrapper { overflow-x: auto; }
+  </style></head><body><div class="container" style="max-width:100%;padding:24px"><div class="header"><h1>moderu</h1><p>OpenRouterの最新AIモデルカタログ</p></div><nav class="nav"><a href="/">カード表示</a><a href="/table" class="active">テーブル表示</a></nav><div class="table-wrapper"><table><thead><tr><th data-col="0">モデル名</th><th data-col="1">入力料金</th><th data-col="2">出力料金</th><th data-col="3">CTX</th><th data-col="4">SWE-Pro</th><th data-col="5">SWE-V</th><th data-col="6">SWE-ML</th><th data-col="7">TB-2.0</th><th data-col="8">Browse</th><th data-col="9">MMMLU</th><th data-col="10">Cyber</th><th data-col="11">OSW</th></tr></thead><tbody><tr><td class="model-name" title="google/gemini-3.1-pro-preview">Google: Gemini 3.1 Pro Preview</td><td data-val="0.000002">$2.00/Mトークン</td><td data-val="0.000012">$12.00/Mトークン</td><td data-val="1048576">1.0M</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="24.3" class="score"><a href="https://docs.google.com/document/d/16I4vCqT4yJ3q6J7QJ8X8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z8Z/public" target="_blank" rel="noopener noreferrer">24.3%</a></td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="anthropic/claude-sonnet-4.6">Anthropic: Claude Sonnet 4.6</td><td data-val="0.000003">$3.00/Mトークン</td><td data-val="0.000015">$15.00/Mトークン</td><td data-val="1000000">1.0M</td><td data-val="0.68" class="score"><a href="https://www.anthropic.com/research/claude-sonnet-4-6" target="_blank" rel="noopener noreferrer">0.7%</a></td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="qwen/qwen3.5-plus-02-15">Qwen: Qwen3.5 Plus 2026-02-15</td><td data-val="0.0000004">$0.40/Mトークン</td><td data-val="0.0000024">$2.40/Mトークン</td><td data-val="1000000">1.0M</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="98.4" class="score"><a href="https://huggingface.co/Qwen/Qwen3.5-Plus" target="_blank" rel="noopener noreferrer">98.4%</a></td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="qwen/qwen3.5-397b-a17b">Qwen: Qwen3.5 397B A17B</td><td data-val="0.00000015">$0.15/Mトークン</td><td data-val="0.000001">$1.00/Mトークン</td><td data-val="262144">262K</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="minimax/minimax-m2.5">MiniMax: MiniMax M2.5</td><td data-val="0.0000003">$0.30/Mトークン</td><td data-val="0.0000011">$1.10/Mトークン</td><td data-val="196608">197K</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="85.1" class="score"><a href="https://huggingface.co/minimax/minimax-m2.5" target="_blank" rel="noopener noreferrer">85.1%</a></td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="z-ai/glm-5">Z.ai: GLM 5</td><td data-val="0.0000003">$0.30/Mトークン</td><td data-val="0.00000255">$2.55/Mトークン</td><td data-val="204800">205K</td><td data-val="" class="no-score">–</td><td data-val="0.54" class="score"><a href="https://github.com/THUDM/ChatGLM2-6B" target="_blank" rel="noopener noreferrer">0.5fraction</a></td><td data-val="25.2" class="score"><a href="https://opencompass.org.cn/leaderboard-llm" target="_blank" rel="noopener noreferrer">25.2%</a></td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="qwen/qwen3-max-thinking">Qwen: Qwen3 Max Thinking</td><td data-val="0.0000012">$1.20/Mトークン</td><td data-val="0.000006">$6.00/Mトークン</td><td data-val="262144">262K</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="anthropic/claude-opus-4.6">Anthropic: Claude Opus 4.6</td><td data-val="0.000005">$5.00/Mトークン</td><td data-val="0.000025">$25.00/Mトークン</td><td data-val="1000000">1.0M</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="qwen/qwen3-coder-next">Qwen: Qwen3 Coder Next</td><td data-val="0.00000012">$0.12/Mトークン</td><td data-val="0.00000075">$0.75/Mトークン</td><td data-val="262144">262K</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="69.2" class="score"><a href="https://huggingface.co/Qwen/Qwen3-Coder-Next" target="_blank" rel="noopener noreferrer">69.2%</a></td></tr><tr><td class="model-name" title="openrouter/free">Free Models Router</td><td data-val="0">$0.00/Mトークン</td><td data-val="0">$0.00/Mトークン</td><td data-val="200000">200K</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="stepfun/step-3.5-flash:free">StepFun: Step 3.5 Flash (free)</td><td data-val="0">$0.00/Mトークン</td><td data-val="0">$0.00/Mトークン</td><td data-val="256000">256K</td><td data-val="" class="no-score">–</td><td data-val="54.4" class="score"><a href="https://huggingface.co/stepfun-ai/step-3.5-flash" target="_blank" rel="noopener noreferrer">54.4%</a></td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="38.92" class="score"><a href="https://agbench.run/leaderboard?benchmark=CyberGym" target="_blank" rel="noopener noreferrer">38.9%</a></td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="stepfun/step-3.5-flash">StepFun: Step 3.5 Flash</td><td data-val="0.0000001">$0.10/Mトークン</td><td data-val="0.0000003">$0.30/Mトークン</td><td data-val="256000">256K</td><td data-val="" class="no-score">–</td><td data-val="68.3" class="score"><a href="https://huggingface.co/stepfun-ai/step-3.5-flash" target="_blank" rel="noopener noreferrer">68.3%</a></td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="66.9" class="score"><a href="https://huggingface.co/stepfun-ai/Step-3.5-Flash" target="_blank" rel="noopener noreferrer">66.9%</a></td><td data-val="61.4" class="score"><a href="https://stepfun.com/" target="_blank" rel="noopener noreferrer">61.4%</a></td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="arcee-ai/trinity-large-preview:free">Arcee AI: Trinity Large Preview (free)</td><td data-val="0">$0.00/Mトークン</td><td data-val="0">$0.00/Mトークン</td><td data-val="131000">131K</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="moonshotai/kimi-k2.5">MoonshotAI: Kimi K2.5</td><td data-val="0.00000023">$0.23/Mトークン</td><td data-val="0.000003">$3.00/Mトークン</td><td data-val="262144">262K</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr><tr><td class="model-name" title="upstage/solar-pro-3:free">Upstage: Solar Pro 3 (free)</td><td data-val="0">$0.00/Mトークン</td><td data-val="0">$0.00/Mトークン</td><td data-val="128000">128K</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td><td data-val="" class="no-score">–</td></tr></tbody></table></div></div><script>
+    document.addEventListener(&#39;DOMContentLoaded&#39;, () =&gt; {
+      const table = document.querySelector(&#39;table&#39;);
+      const headers = table.querySelectorAll(&#39;th[data-col]&#39;);
+      let sortCol = null;
+      let sortDir = 1;
+
+      headers.forEach(th =&gt; {
+        th.addEventListener(&#39;click&#39;, () =&gt; {
+          const col = parseInt(th.dataset.col);
+          if (sortCol === col) {
+            sortDir *= -1;
+          } else {
+            sortCol = col;
+            sortDir = 1;
+          }
+          headers.forEach(h =&gt; h.classList.remove(&#39;asc&#39;, &#39;desc&#39;));
+          th.classList.add(sortDir === 1 ? &#39;asc&#39; : &#39;desc&#39;);
+
+          const tbody = table.querySelector(&#39;tbody&#39;);
+          const rows = Array.from(tbody.querySelectorAll(&#39;tr&#39;));
+          rows.sort((a, b) =&gt; {
+            const aVal = a.cells[col].dataset.val || a.cells[col].textContent;
+            const bVal = b.cells[col].dataset.val || b.cells[col].textContent;
+            const aNum = parseFloat(aVal);
+            const bNum = parseFloat(bVal);
+            if (!isNaN(aNum) &amp;&amp; !isNaN(bNum)) {
+              return (aNum - bNum) * sortDir;
+            }
+            return aVal.localeCompare(bVal, &#39;ja&#39;) * sortDir;
+          });
+          rows.forEach(r =&gt; tbody.appendChild(r));
+        });
+      });
+    });
+  </script></body></html>
